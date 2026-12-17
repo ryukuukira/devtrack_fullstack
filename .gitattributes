@@ -1,0 +1,17 @@
+# Normalização de fim de linha (evita diffs spurious entre Windows e Linux/macOS)
+* text=auto eol=lf
+
+# Arquivos binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
+*.db binary
+
+# Lockfiles: mantém como LF
+package-lock.json text eol=lf

@@ -1,0 +1,25 @@
+{
+  "name": "devtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevTrack - Hub full stack de gerenciamento de jornada de estudos",
+  "scripts": {
+    "setup": "npm install && npm run install:all && npm run db:migrate && npm run db:seed",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\" --names server,client",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:seed": "npm --prefix server run db:seed",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "start:server": "npm --prefix server run start",
+    "test": "npm --prefix server run test",
+    "cleanup": "npm --prefix server run cleanup",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
